@@ -60,9 +60,10 @@ export const intakeBasis =
   "the property address and violation number for a free quote";
 
 export const nav = [
-  { href: "/lookup", label: "Public records" },
+  { href: "/", label: "Home" },
   { href: "/services", label: "Services" },
   { href: "/process", label: "How it works" },
   { href: "/about", label: "About" },
   { href: "/faq", label: "FAQ" },
+  { href: "/contact", label: "Contact" },
 ] as const;

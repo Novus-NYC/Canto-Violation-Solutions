@@ -99,17 +99,17 @@ export default function ContactPage() {
                   <Eyebrow>Once review requests are live</Eyebrow>
                   <ol className="mt-6 space-y-4 border-t border-rule pt-6 text-[0.9375rem] leading-relaxed text-body">
                     <li className="flex gap-4">
-                      <span className="field-label pt-1 text-muted">01</span>
+                      <span className="field-label pt-1 text-muted">1</span>
                       <span>The record is reviewed against your notice.</span>
                     </li>
                     <li className="flex gap-4">
-                      <span className="field-label pt-1 text-muted">02</span>
+                      <span className="field-label pt-1 text-muted">2</span>
                       <span>
                         You receive a plain-English explanation and next steps.
                       </span>
                     </li>
                     <li className="flex gap-4">
-                      <span className="field-label pt-1 text-muted">03</span>
+                      <span className="field-label pt-1 text-muted">3</span>
                       <span>
                         Pricing, where needed, follows the case review.
                       </span>

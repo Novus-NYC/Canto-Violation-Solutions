@@ -37,10 +37,7 @@
   /* Confirmation — resolved / closed states */
   --color-clear: #207343;
 
-  /* Display face is a modern grotesque, NOT a serif. Warm neutrals plus a
-     high-contrast display serif is the single most over-produced look going
-     right now; the grotesque keeps the warmth while reading contemporary. */
-  --font-display: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-canto-serif), Georgia, serif;
   --font-sans: var(--font-public-sans), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-plex-mono), ui-monospace, "SF Mono", monospace;
 
@@ -56,6 +53,7 @@
 @layer base {
   html {
     scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
     -webkit-text-size-adjust: 100%;
   }
 
@@ -67,14 +65,14 @@
     text-rendering: optimizeLegibility;
   }
 
-  /* Display: Archivo is compact, legible, and keeps civic information clear. */
+
   h1,
   h2,
   h3 {
     font-family: var(--font-display);
-    font-weight: 620;
+    font-weight: 400;
     letter-spacing: -0.035em;
-    line-height: 1.02;
+    line-height: 1.09;
     text-wrap: balance;
   }
 
@@ -124,9 +122,10 @@
   /* --- Document surface --------------------------------------------------
      Square, ruled panels echo a public-record interface. */
   .document {
+    border-radius: 1.25rem;
     background-color: #fff;
     border: 1px solid var(--color-rule);
-    box-shadow: 0 1px 2px color-mix(in srgb, var(--color-body) 8%, transparent);
+    box-shadow: 0 12px 40px -16px color-mix(in srgb, var(--color-body) 8%, transparent);
   }
 
   /* --- Perforated edge ---------------------------------------------------
@@ -230,4 +229,27 @@
     opacity: 1;
     transform: none;
   }
+}
+
+button, summary { cursor: pointer; }
+.nav-item::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 280ms var(--ease-out-soft);
+}
+.nav-item:is(:hover, [aria-current])::after { transform: scaleX(1); }
+main .field-label { line-height: 1.45; }
+main h2 { line-height: 1.13; }
+main h3 { line-height: 1.25; }
+main section.bg-paper, .closing {
+  background-image: url("/media/grain.png");
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { animation-delay: 0s !important; transition-delay: 0s !important; }
 }

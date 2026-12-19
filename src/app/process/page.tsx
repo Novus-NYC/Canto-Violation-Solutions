@@ -33,9 +33,9 @@ export default function ProcessPage() {
                         and still recessive against the ink heading. */}
                     <div>
                       <span className="font-display text-[3.5rem] leading-none text-muted">
-                        {String(index + 1).padStart(2, "0")}
+                        {index + 1}
                       </span>
-                      <p className="field-label mt-2 text-signal">
+                      <p className="field-label mt-2 text-accent">
                         {step.label}
                       </p>
                     </div>

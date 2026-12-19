@@ -26,7 +26,7 @@ export function IntakeForm() {
         {items.map(([title, body], index) => (
           <li key={title} className="grid grid-cols-[2rem_1fr] gap-4 py-5">
             <span className="field-label pt-1 text-accent">
-              {String(index + 1).padStart(2, "0")}
+              {index + 1}
             </span>
             <div>
               <h3 className="text-[1.0625rem] font-semibold text-ink">{title}</h3>
@@ -38,7 +38,7 @@ export function IntakeForm() {
 
       <Link
         href="/lookup"
-        className="mt-8 inline-flex items-center gap-2 bg-ink px-5 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-ink-700"
+        className="mt-8 inline-flex items-center gap-2 rounded-full bg-ink px-5 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-ink-700"
       >
         Open public record tools <ArrowRight />
       </Link>

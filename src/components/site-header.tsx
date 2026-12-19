@@ -1,155 +1,68 @@
 "use client";
 
+import { Menu, Search, X } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
-import { Logo } from "@/components/logo";
-import { Container } from "@/components/ui";
+import { useRef, useState } from "react";
 import { nav } from "@/content/site";
+import { Logo } from "./logo";
+import { Container } from "./ui";
 
 export function SiteHeader() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 8);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-
-  // Lock scroll while the mobile panel is open.
-  useEffect(() => {
-    document.body.style.overflow = open ? "hidden" : "";
-    return () => {
-      document.body.style.overflow = "";
-    };
-  }, [open]);
+  const toggle = useRef<HTMLButtonElement>(null);
 
   return (
-    <header className="sticky top-0 z-50 shadow-sm shadow-body/15">
-      <div className="bg-body text-paper">
-        <Container size="wide">
-          <div className="flex h-8 items-center justify-between text-[0.6875rem] font-semibold tracking-wide">
-            <span>NYC BUILDING COMPLIANCE</span>
-            <a
-              href="https://a810-dobnow.nyc.gov/publish/Index.html#!/"
-              target="_blank"
-              rel="noreferrer"
-              className="text-dim transition-colors hover:text-paper"
-            >
-              NYC DOB NOW ↗
-            </a>
-          </div>
-        </Container>
-      </div>
-      <div
-        className={`border-b border-rule transition-colors duration-300 ${
-          scrolled || open
-            ? "bg-paper/95 backdrop-blur-md"
-            : "bg-paper"
-        }`}
-      >
-      <Container size="wide">
-        <div className="flex h-[72px] items-center justify-between gap-3 lg:gap-6">
-          <Link
-            href="/"
-            className="shrink-0"
-            aria-label="Canto Violation Solutions — home"
-          >
-            <Logo alt="" className="w-40 lg:w-44" />
-          </Link>
-
-          <nav
-            className="hidden items-center gap-3 md:flex lg:gap-9"
-            aria-label="Primary"
-          >
-            {nav.map((item) => {
-              const active = pathname.startsWith(item.href);
-              return (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  aria-current={active ? "page" : undefined}
-                  className={`relative text-[0.9375rem] font-medium transition-colors ${
-                    active ? "text-ink" : "text-body hover:text-accent"
-                  }`}
-                >
-                  {item.label}
-                  {active ? (
-                    <span
-                      className="absolute -bottom-1.5 left-0 h-0.5 w-full bg-accent"
-                      aria-hidden="true"
-                    />
-                  ) : null}
-                </Link>
-              );
-            })}
-          </nav>
-
-          <div className="flex items-center gap-3">
+    <header
+      className="sticky top-0 z-50 border-b border-ink/10 bg-paper/95 backdrop-blur-xl"
+      onKeyDown={(event) => {
+        if (event.key === "Escape" && open) {
+          setOpen(false);
+          toggle.current?.focus();
+        }
+      }}
+      onBlur={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget)) setOpen(false);
+      }}
+    >
+      <Container size="wide" className="flex h-18 items-center justify-between gap-3 lg:h-22">
+        <Link href="/" aria-label="Canto Violation Solutions — home" onClick={() => setOpen(false)}>
+          <Logo alt="" className="w-28 min-[370px]:w-34 sm:w-44" />
+        </Link>
+        <button
+          ref={toggle}
+          className="order-last grid size-11 shrink-0 place-items-center lg:hidden"
+          aria-label={open ? "Close menu" : "Open menu"}
+          aria-expanded={open}
+          aria-controls="primary"
+          onClick={() => setOpen(!open)}
+        >
+          {open ? <X /> : <Menu />}
+        </button>
+        <nav
+          id="primary"
+          aria-label="Primary"
+          className={`${open ? "flex" : "hidden"} absolute inset-x-0 top-full max-h-[75dvh] flex-col overflow-auto bg-paper px-6 py-3 shadow-xl lg:static lg:flex lg:flex-row lg:gap-7 lg:overflow-visible lg:bg-transparent lg:p-0 lg:shadow-none xl:gap-10`}
+        >
+          {nav.map(({ href, label }) => (
             <Link
-              href="/lookup"
-              className="hidden rounded-[3px] bg-ink px-5 py-2.5 text-sm font-semibold text-paper transition-colors hover:bg-ink-700 sm:inline-flex"
-            >
-              Public records
-            </Link>
-
-            <button
-              type="button"
-              onClick={() => setOpen((v) => !v)}
-              className="-mr-2 flex h-11 w-11 items-center justify-center text-ink md:hidden"
-              aria-expanded={open}
-              aria-controls="mobile-nav"
-              aria-label={open ? "Close menu" : "Open menu"}
-            >
-              <span className="relative block h-3.5 w-5">
-                <span
-                  className={`absolute left-0 block h-px w-full bg-current transition-all duration-300 ${
-                    open ? "top-1.5 rotate-45" : "top-0"
-                  }`}
-                />
-                <span
-                  className={`absolute left-0 block h-px w-full bg-current transition-all duration-300 ${
-                    open ? "top-1.5 -rotate-45" : "top-3"
-                  }`}
-                />
-              </span>
-            </button>
-          </div>
-        </div>
-      </Container>
-      </div>
-
-      {/* Mobile panel */}
-      <div
-        id="mobile-nav"
-        hidden={!open}
-        className="bg-paper md:hidden"
-      >
-        <Container size="wide">
-          <nav className="flex flex-col py-3" aria-label="Primary, mobile">
-            {nav.map((item) => (
-              <Link
-                key={item.href}
-                href={item.href}
-                onClick={() => setOpen(false)}
-                className="border-b border-rule py-4 text-lg font-medium text-ink"
-              >
-                {item.label}
-              </Link>
-            ))}
-            <Link
-              href="/lookup"
+              key={href}
+              href={href}
+              aria-current={pathname === href || pathname.startsWith(href + "/") ? "page" : undefined}
               onClick={() => setOpen(false)}
-              className="mt-5 mb-4 inline-flex items-center justify-center rounded-[3px] bg-ink px-5 py-4 text-base font-semibold text-paper"
+              className="nav-item relative border-b border-rule py-4 text-[15px] font-medium lg:border-0 lg:py-2"
             >
-              Public records
+              {label}
             </Link>
-          </nav>
-        </Container>
-      </div>
+          ))}
+        </nav>
+        <Link href="/lookup" onClick={() => setOpen(false)} className="ml-auto flex shrink-0 items-center gap-2 rounded-full bg-ink px-4 py-3 text-sm font-medium text-paper transition hover:bg-ink-700 sm:px-6 lg:ml-0">
+          <Search size={16} />
+          <span className="hidden sm:inline">Public records</span>
+          <span className="sm:hidden">Records</span>
+        </Link>
+      </Container>
     </header>
   );
 }

@@ -104,7 +104,7 @@ export default async function ServicePage(props: PageProps<"/services/[slug]">) 
                             that distinction is what keeps the two warm
                             colours from being confused with each other. */}
                         <span className="field-label text-accent">
-                          {String(index + 1).padStart(2, "0")}
+                          {index + 1}
                         </span>
                         <p className="mt-4 text-[0.9375rem] leading-relaxed text-ink-700">
                           {item}
@@ -150,7 +150,7 @@ export default async function ServicePage(props: PageProps<"/services/[slug]">) 
                     </p>
                     <Link
                       href="/lookup"
-                      className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-[3px] bg-ink px-5 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-ink-700"
+                      className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-full bg-ink px-5 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-ink-700"
                     >
                       Open public record tools
                       <ArrowRight />

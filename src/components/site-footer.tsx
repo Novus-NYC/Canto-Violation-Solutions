@@ -15,7 +15,7 @@ export function SiteFooter() {
         <div className="grid gap-14 py-16 sm:py-20 lg:grid-cols-[1.15fr_1fr_1fr] lg:gap-10">
           {/* Identity */}
           <div className="max-w-sm">
-            <div className="inline-flex bg-paper px-3 py-2">
+            <div className="inline-flex rounded-xl bg-paper px-4 py-3">
               <Logo className="w-48" />
             </div>
             <p className="mt-6 text-[0.9375rem] leading-relaxed text-dim">
@@ -98,6 +98,8 @@ export function SiteFooter() {
 
             <Field label="More" tone="dark" className="mt-10">
               <ul className="space-y-2.5 text-sm">
+                <li><Link href="/contact" className="text-dim hover:text-white">Prepare a review</Link></li>
+                <li><a href="https://a810-dobnow.nyc.gov/publish/Index.html#!/" target="_blank" rel="noreferrer" className="text-dim hover:text-white">NYC DOB NOW ↗</a></li>
                 <li>
                   <Link
                     href="/process"
