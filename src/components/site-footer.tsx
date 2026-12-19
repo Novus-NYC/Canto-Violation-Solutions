@@ -146,6 +146,14 @@ export function SiteFooter() {
             services. Nothing on this site is legal advice, and no attorney–client
             relationship is created by contacting us.
           </p>
+          <a
+            href="https://novusnyc.org"
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex min-h-11 shrink-0 items-center self-start underline underline-offset-4 transition-colors hover:text-white sm:self-center"
+          >
+            Made by Novus
+          </a>
         </div>
       </Container>
     </footer>
