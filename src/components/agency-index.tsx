@@ -46,7 +46,7 @@ function Row({ service }: { service: Service }) {
       <th scope="row" className="py-5 pr-4 text-left align-top sm:pr-6">
         <Link
           href={`/services/${service.slug}`}
-          className="font-mono text-[0.8125rem] font-medium tracking-[0.08em] text-signal"
+          className="font-mono text-[0.8125rem] font-medium tracking-[0.08em] text-accent"
         >
           {service.code}
         </Link>
@@ -54,13 +54,21 @@ function Row({ service }: { service: Service }) {
       <td className="py-5 pr-4 align-top sm:pr-6">
         <Link
           href={`/services/${service.slug}`}
-          className="text-[0.9375rem] font-semibold tracking-[-0.01em] text-ink"
+          className="font-display text-xl leading-tight text-ink"
         >
           <span className="link-underline">{service.name}</span>
         </Link>
         <p className="mt-1.5 max-w-sm text-[0.8125rem] leading-relaxed text-body">
           {service.summary}
         </p>
+        <details className="mt-3 text-sm text-muted lg:hidden">
+          <summary>Case details</summary>
+          <dl className="mt-2 space-y-2">
+            <div><dt className="font-semibold">Issued by</dt><dd>{service.agency}</dd></div>
+            <div><dt className="font-semibold">Hearing</dt><dd>{hearingLabel[service.slug]}</dd></div>
+            <div><dt className="font-semibold">Closes with</dt><dd>{closesWith[service.slug]}</dd></div>
+          </dl>
+        </details>
       </td>
       <td className="hidden py-5 pr-4 align-top text-[0.8125rem] text-body sm:pr-6 md:table-cell">
         {service.agency}

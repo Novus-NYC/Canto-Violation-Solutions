@@ -44,10 +44,20 @@ export default function FaqPage() {
       <FaqJsonLd />
 
       <PageHero
+        photo="midtown"
         eyebrow="FAQ"
         title="The questions people ask in the first ten minutes."
         lede="Usually in this order, and usually before they’re ready to talk to anyone."
       />
+      <Container size="wide">
+        <nav aria-label="Jump to topic" className="flex flex-wrap gap-3 border-b border-rule py-7">
+          {[...faqGroups, { id: "decoder", label: "Agency acronyms" }].map(({ id, label }) => (
+            <a key={id} href={`#${id}`} className="rounded-full border border-rule px-4 py-3 text-sm transition-colors hover:bg-ink hover:text-paper">
+              {label} ↓
+            </a>
+          ))}
+        </nav>
+      </Container>
 
       <Section tone="paper">
         <Container size="wide">
@@ -57,7 +67,7 @@ export default function FaqPage() {
               if (items.length === 0) return null;
               return (
                 <Reveal key={group.id} delay={gi * 60}>
-                  <div className="grid gap-8 lg:grid-cols-[260px_1fr] lg:gap-16">
+                  <div id={group.id} className="grid gap-8 lg:grid-cols-[260px_1fr] lg:gap-16">
                     <div className="lg:sticky lg:top-28 lg:self-start">
                       <Eyebrow>{group.label}</Eyebrow>
                     </div>
@@ -71,7 +81,7 @@ export default function FaqPage() {
       </Section>
 
       {/* Acronym decoder — the reference table people actually want */}
-      <Section tone="ink">
+      <Section tone="ink" id="decoder">
         <Container size="wide">
           <Reveal>
             <Eyebrow tone="light">Decoder</Eyebrow>

@@ -42,7 +42,7 @@ export function NoticeAnatomy() {
         <div
           role="tablist"
           aria-label="Which agency issued your notice"
-          className="mb-5 flex flex-wrap gap-x-5 gap-y-2"
+          className="mb-5 flex flex-wrap gap-2"
         >
           {noticeSamples.map((n) => {
             const selected = n.slug === agency;
@@ -57,10 +57,10 @@ export function NoticeAnatomy() {
                   setAgency(n.slug);
                   setActive(null);
                 }}
-                className={`field-label pb-1 transition-colors ${
+                className={`field-label rounded-full px-4 py-3 transition-colors ${
                   selected
-                    ? "border-b border-accent text-ink"
-                    : "border-b border-transparent text-muted hover:text-ink"
+                    ? "bg-ink text-paper"
+                    : "bg-paper text-body hover:bg-white"
                 }`}
               >
                 {n.tab}
@@ -76,7 +76,7 @@ export function NoticeAnatomy() {
           className="animate-fade relative"
         >
           {/* The sheet */}
-          <article className="relative bg-white text-ink shadow-[0_24px_60px_-20px] shadow-body/25">
+          <article className="relative overflow-hidden rounded-2xl bg-white text-ink shadow-[0_24px_60px_-20px] shadow-body/25">
             <div className="perforated-top h-2 text-white" aria-hidden="true" />
 
             {/* Masthead */}
@@ -93,7 +93,7 @@ export function NoticeAnatomy() {
             </header>
 
             {/* Field grid — the form itself */}
-            <div className="grid grid-cols-2 gap-px bg-rule">
+            <div className="grid sm:grid-cols-2 gap-px bg-rule">
               {sample.fields.map((f) => {
                 const idx = markerFor(f.id);
                 const annotated = idx >= 0;
@@ -103,7 +103,7 @@ export function NoticeAnatomy() {
                     key={f.id}
                     data-field={f.id}
                     className={`relative px-6 py-4 transition-colors duration-200 sm:px-8 ${
-                      f.wide ? "col-span-2" : ""
+                      f.wide ? "sm:col-span-2" : ""
                     } ${isActive ? "bg-mist" : "bg-white"}`}
                   >
                     <div className="flex items-center gap-2">
@@ -134,7 +134,7 @@ export function NoticeAnatomy() {
             </div>
 
             {/* Footer rule + sample stamp */}
-            <div className="flex items-end justify-between gap-6 border-t border-rule px-6 py-5 sm:px-8">
+            <div className="flex flex-wrap items-end justify-between gap-4 border-t border-rule px-6 py-5 sm:px-8">
               <p className="max-w-[22ch] font-mono text-[0.625rem] leading-relaxed tracking-wider text-muted uppercase">
                 Respondent must correct and certify, or appear as directed.
               </p>
@@ -164,11 +164,12 @@ export function NoticeAnatomy() {
             <li key={a.id}>
               <button
                 type="button"
+                onClick={() => setActive(a.field)}
                 onMouseEnter={() => setActive(a.field)}
                 onMouseLeave={() => setActive(null)}
                 onFocus={() => setActive(a.field)}
                 onBlur={() => setActive(null)}
-                className={`group w-full border-l-2 py-3.5 pl-4 text-left transition-colors ${
+                className={`group w-full rounded-r-xl border-l-2 px-4 py-3.5 text-left transition-colors ${
                   active === a.field
                     ? "border-accent bg-paper"
                     : "border-rule hover:border-accent"

@@ -25,6 +25,15 @@ export default function ServicesPage() {
         title="Start with the name on your notice."
         lede="Every NYC agency runs its own process, its own paperwork and its own clock. Find the one that issued yours and you’ll know what you’re dealing with."
       />
+      <Container size="wide">
+        <nav aria-label="Jump to topic" className="flex flex-wrap gap-3 border-b border-rule py-7">
+          {categories.map(({ id, label }) => (
+            <a key={id} href={`#${id}`} className="rounded-full border border-rule px-4 py-3 text-sm transition-colors hover:bg-ink hover:text-paper">
+              {label} ↓
+            </a>
+          ))}
+        </nav>
+      </Container>
 
       {categories.map((category) => {
         const items = servicesByCategory(category.id);
@@ -33,6 +42,7 @@ export default function ServicesPage() {
         return (
           <Section
             key={category.id}
+            id={category.id}
             tone="paper"
             className="border-b border-rule py-16 sm:py-20"
           >
@@ -46,18 +56,18 @@ export default function ServicesPage() {
                     </p>
                   </div>
 
-                  <ul className="space-y-px bg-rule">
+                  <ul className="divide-y divide-rule rounded-2xl border border-rule bg-white">
                     {items.map((service) => (
                       <li key={service.slug}>
                         <Link
                           href={`/services/${service.slug}`}
-                          className="group flex flex-col gap-4 bg-paper px-1 py-7 transition-colors hover:bg-white sm:flex-row sm:items-baseline sm:gap-8 sm:px-6"
+                          className="group flex flex-col gap-4 rounded-2xl px-5 py-7 transition-colors hover:bg-mist sm:flex-row sm:items-baseline sm:gap-8 sm:px-6"
                         >
-                          <span className="field-label w-20 shrink-0 pt-1 text-muted transition-colors group-hover:text-signal">
+                          <span className="field-label w-20 shrink-0 pt-1 text-muted transition-colors group-hover:text-accent">
                             {service.code}
                           </span>
                           <span className="flex-1">
-                            <span className="block font-display text-2xl leading-snug text-ink">
+                            <span className="block font-display text-[1.7rem] leading-snug text-ink">
                               {service.name}
                             </span>
                             <span className="mt-2.5 block max-w-xl text-[0.9375rem] leading-relaxed text-body">
