@@ -71,16 +71,9 @@ export function SiteFooter() {
                 <div>
                   <dt className="text-dim">Email</dt>
                   <dd className="mt-1">
-                    {contact.email === PLACEHOLDER ? (
-                      <PlaceholderValue label="email address" />
-                    ) : (
-                      <a
-                        href={`mailto:${contact.email}`}
-                        className="text-white"
-                      >
-                        {contact.email}
-                      </a>
-                    )}
+                    <a href={`mailto:${contact.email}`} className="text-white">
+                      {contact.email}
+                    </a>
                   </dd>
                 </div>
                 <div>

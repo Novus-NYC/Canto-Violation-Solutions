@@ -55,13 +55,9 @@ export default function ContactPage() {
                     <div className="border-t border-rule-soft pt-6">
                       <dt className="text-muted">Email</dt>
                       <dd className="mt-2">
-                        {contact.email === PLACEHOLDER ? (
-                          <PlaceholderValue label="email address" />
-                        ) : (
-                          <a href={`mailto:${contact.email}`} className="text-ink">
-                            {contact.email}
-                          </a>
-                        )}
+                        <a href={`mailto:${contact.email}`} className="text-ink">
+                          {contact.email}
+                        </a>
                       </dd>
                     </div>
                     <div className="border-t border-rule-soft pt-6">
