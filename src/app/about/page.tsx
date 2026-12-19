@@ -21,6 +21,7 @@ export default function AboutPage() {
   return (
     <>
       <PageHero
+        photo="lower-manhattan"
         eyebrow="About"
         title="Construction experience. Compliance focus."
         lede={`${site.name} is led by ${site.owner}, serving ${site.serviceArea}.`}
@@ -32,7 +33,7 @@ export default function AboutPage() {
             <Reveal>
               <AssetImage
                 id="owner-portrait"
-                className="aspect-4/5 w-full"
+                className="aspect-4/5 w-full rounded-3xl"
                 sizes="(max-width: 1024px) 100vw, 35vw"
                 priority
               />
@@ -66,7 +67,7 @@ export default function AboutPage() {
           </div>
 
           <Reveal delay={140}>
-            <dl className="mt-14 grid gap-px border border-rule bg-rule md:grid-cols-3">
+            <dl className="mt-14 grid gap-px overflow-hidden rounded-2xl border border-rule bg-rule md:grid-cols-3">
               {experience.map(([value, label]) => (
                 <div key={value} className="bg-white p-6">
                   <dt className="font-display text-2xl text-ink">{value}</dt>
@@ -92,7 +93,7 @@ export default function AboutPage() {
               </p>
             </Reveal>
             <Reveal delay={100}>
-              <AssetImage id="brooklyn-rowhouses" className="aspect-16/10 w-full" sizes="(max-width: 1024px) 100vw, 50vw" />
+              <AssetImage id="brooklyn-rowhouses" className="aspect-16/10 w-full rounded-3xl" sizes="(max-width: 1024px) 100vw, 50vw" />
             </Reveal>
           </div>
         </Container>

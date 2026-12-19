@@ -15,6 +15,7 @@ export default function ProcessPage() {
   return (
     <>
       <PageHero
+        photo="brooklyn-bridge"
         eyebrow="How it works"
         title="From the notice in your hand to a clear record."
         lede="Five stages. The order matters more than most owners expect — doing them out of sequence is the most common reason a correction is rejected months after the work was finished."
@@ -22,20 +23,20 @@ export default function ProcessPage() {
 
       <Section tone="paper">
         <Container size="wide">
-          <ol className="space-y-px bg-rule">
+          <ol className="timeline">
             {processSteps.map((step, index) => (
               <Reveal as="li" key={step.id} delay={index * 60}>
-                <article className="bg-paper py-12 first:pt-0">
+                <article className="py-12">
                   <div className="grid gap-8 lg:grid-cols-[120px_1fr_300px] lg:gap-14">
                     {/* Numbering is honest here: this is a real sequence — so
                         the numeral has to be readable rather than ghosted.
                         `rule` was 1.28:1 against paper; `muted` is 5.21:1
                         and still recessive against the ink heading. */}
                     <div>
-                      <span className="font-display text-[3.5rem] leading-none text-muted">
-                        {String(index + 1).padStart(2, "0")}
+                      <span className="inline-grid size-16 place-items-center rounded-full bg-ink font-display text-3xl text-paper">
+                        {index + 1}
                       </span>
-                      <p className="field-label mt-2 text-signal">
+                      <p className="field-label mt-2 text-accent">
                         {step.label}
                       </p>
                     </div>

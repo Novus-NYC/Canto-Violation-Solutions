@@ -52,7 +52,7 @@ export function SiteHeader() {
         }`}
       >
       <Container size="wide">
-        <div className="flex h-[72px] items-center justify-between gap-3 lg:gap-6">
+        <div className="flex h-18 lg:h-22 items-center justify-between gap-3 lg:gap-6">
           <Link
             href="/"
             className="shrink-0"
@@ -72,17 +72,11 @@ export function SiteHeader() {
                   key={item.href}
                   href={item.href}
                   aria-current={active ? "page" : undefined}
-                  className={`relative text-[0.9375rem] font-medium transition-colors ${
+                  className={`nav-item relative text-[0.9375rem] font-medium transition-colors ${
                     active ? "text-ink" : "text-body hover:text-accent"
                   }`}
                 >
                   {item.label}
-                  {active ? (
-                    <span
-                      className="absolute -bottom-1.5 left-0 h-0.5 w-full bg-accent"
-                      aria-hidden="true"
-                    />
-                  ) : null}
                 </Link>
               );
             })}
@@ -91,7 +85,7 @@ export function SiteHeader() {
           <div className="flex items-center gap-3">
             <Link
               href="/lookup"
-              className="hidden rounded-[3px] bg-ink px-5 py-2.5 text-sm font-semibold text-paper transition-colors hover:bg-ink-700 sm:inline-flex"
+              className="hidden rounded-full bg-ink px-5 py-2.5 text-sm font-semibold text-paper transition-colors hover:bg-ink-700 sm:inline-flex"
             >
               Public records
             </Link>
@@ -143,7 +137,7 @@ export function SiteHeader() {
             <Link
               href="/lookup"
               onClick={() => setOpen(false)}
-              className="mt-5 mb-4 inline-flex items-center justify-center rounded-[3px] bg-ink px-5 py-4 text-base font-semibold text-paper"
+              className="mt-5 mb-4 inline-flex items-center justify-center rounded-full bg-ink px-5 py-4 text-base font-semibold text-paper"
             >
               Public records
             </Link>

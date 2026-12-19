@@ -46,18 +46,18 @@ export default function ServicesPage() {
                     </p>
                   </div>
 
-                  <ul className="space-y-px bg-rule">
+                  <ul className="divide-y divide-rule rounded-2xl border border-rule bg-white">
                     {items.map((service) => (
                       <li key={service.slug}>
                         <Link
                           href={`/services/${service.slug}`}
-                          className="group flex flex-col gap-4 bg-paper px-1 py-7 transition-colors hover:bg-white sm:flex-row sm:items-baseline sm:gap-8 sm:px-6"
+                          className="group flex flex-col gap-4 rounded-2xl px-5 py-7 transition-colors hover:bg-mist sm:flex-row sm:items-baseline sm:gap-8 sm:px-6"
                         >
-                          <span className="field-label w-20 shrink-0 pt-1 text-muted transition-colors group-hover:text-signal">
+                          <span className="field-label w-20 shrink-0 pt-1 text-muted transition-colors group-hover:text-accent">
                             {service.code}
                           </span>
                           <span className="flex-1">
-                            <span className="block font-display text-2xl leading-snug text-ink">
+                            <span className="block font-display text-[1.7rem] leading-snug text-ink">
                               {service.name}
                             </span>
                             <span className="mt-2.5 block max-w-xl text-[0.9375rem] leading-relaxed text-body">

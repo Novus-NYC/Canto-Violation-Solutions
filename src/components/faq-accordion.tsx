@@ -12,13 +12,13 @@ export function FaqAccordion({ items }: { items: FaqItem[] }) {
       {items.map((item, index) => {
         const open = openIndex === index;
         return (
-          <li key={item.question} className="border-b border-rule">
+          <li key={item.question} className="border-b border-rule transition-colors has-[button[aria-expanded=true]]:bg-white/60">
             <h3>
               <button
                 type="button"
                 onClick={() => setOpenIndex(open ? null : index)}
                 aria-expanded={open}
-                className="group flex w-full items-start justify-between gap-6 py-6 text-left"
+                className="group flex w-full items-start justify-between gap-6 px-3 py-6 text-left"
               >
                 <span className="font-sans text-[1.0625rem] font-medium tracking-[-0.01em] text-ink sm:text-lg">
                   {item.question}
@@ -37,11 +37,12 @@ export function FaqAccordion({ items }: { items: FaqItem[] }) {
               </button>
             </h3>
             <div
+              aria-hidden={!open}
               className="grid transition-[grid-template-rows] duration-300 ease-out"
               style={{ gridTemplateRows: open ? "1fr" : "0fr" }}
             >
               <div className="overflow-hidden">
-                <p className="max-w-2xl pb-7 text-[1.0625rem] leading-relaxed text-body">
+                <p className="max-w-2xl px-3 pb-7 text-[1.0625rem] leading-relaxed text-body">
                   {item.needsOwnerInput ? (
                     <>
                       <PlaceholderValue label="answer to this question" />{" "}

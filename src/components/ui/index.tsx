@@ -165,7 +165,7 @@ export function SectionHeading({
 type ButtonVariant = "primary" | "secondary" | "ghost" | "signal";
 
 const buttonBase =
-  "inline-flex items-center justify-center gap-2.5 rounded-[3px] px-6 py-3.5 text-[0.9375rem] font-semibold tracking-[-0.01em] transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed";
+  "inline-flex items-center justify-center gap-3 rounded-full px-6 py-3.5 text-[0.9375rem] font-semibold tracking-[-0.01em] transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed";
 
 const buttonVariants: Record<ButtonVariant, string> = {
   primary:
@@ -173,7 +173,7 @@ const buttonVariants: Record<ButtonVariant, string> = {
   signal:
     "bg-signal text-white hover:bg-[#a52f23] shadow-[0_1px_2px_rgb(192_57_43/0.2)] hover:shadow-[0_4px_14px_rgb(192_57_43/0.28)]",
   secondary:
-    "border border-rule bg-white text-ink hover:border-ink hover:bg-white",
+    "border border-paper bg-paper text-ink hover:bg-mist",
   ghost: "text-ink hover:bg-mist",
 };
 
@@ -233,7 +233,7 @@ export function PlaceholderValue({ label }: { label: string }) {
       // Solid, not translucent: the chip appears on both the paper and the
       // ink footer, and a semi-transparent fill muddies to ~2:1 over the dark
       // ground. A PLACEHOLDER marker is the last thing that should be subtle.
-      className="inline-flex items-center gap-1.5 border border-dashed border-signal/50 bg-signal-soft px-2 py-0.5 font-mono text-[0.7rem] font-medium tracking-[0.1em] text-signal uppercase"
+      className="inline-flex items-center gap-1.5 text-sm opacity-80"
       data-placeholder={label}
       title={`Awaiting ${label} from the owner — see ASSETS-NEEDED.md`}
     >

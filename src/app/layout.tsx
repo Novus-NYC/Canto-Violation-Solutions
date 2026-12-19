@@ -1,24 +1,14 @@
 import type { Metadata } from "next";
-import { Archivo, Public_Sans, IBM_Plex_Mono } from "next/font/google";
+import { Source_Serif_4, Public_Sans, IBM_Plex_Mono } from "next/font/google";
 import "./globals.css";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { site } from "@/content/site";
 
-/**
- * Type pairing:
- * - Archivo — display. A grotesque, set heavy and tight. Deliberately NOT a
- *   serif: warm neutrals plus a high-contrast display serif is the most
- *   over-produced look in circulation, and the grotesque is what keeps this
- *   palette reading modern and professional rather than trad-editorial.
- * - Public Sans — body. The typeface of the U.S. Web Design System: literally
- *   the face of American civic digital government. On-subject by construction,
- *   and humanist enough to stay clearly distinct from Archivo at text sizes.
- * - IBM Plex Mono — utility. Violation numbers, agency codes, field labels.
- *   The typed-form register.
- */
-const archivo = Archivo({
-  variable: "--font-archivo",
+const display = Source_Serif_4({
+  variable: "--font-canto-serif",
+  style: ["normal", "italic"],
+  weight: "400",
   subsets: ["latin"],
   display: "swap",
 });
@@ -74,7 +64,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${archivo.variable} ${publicSans.variable} ${plexMono.variable} h-full antialiased`}
+      className={`${display.variable} ${publicSans.variable} ${plexMono.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col bg-paper">
         <a

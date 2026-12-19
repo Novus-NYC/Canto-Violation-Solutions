@@ -1,7 +1,7 @@
 /**
  * Global site configuration.
  *
- * PROVENANCE: every value here traces back to `raw messy data/info.md`.
+ * PROVENANCE: the original details come from `raw messy data/info.md`.
  * Anything the research brief lists as NOT FOUND is set to the literal
  * string `PLACEHOLDER` so it is impossible to ship by accident.
  *
@@ -24,15 +24,11 @@ export const site = {
   serviceArea: "New York City — all five boroughs",
   basedIn: "Brooklyn, New York",
 
-  /**
-   * NOT FOUND in any source. The brief is explicit: no phone, email, address,
-   * or hours came through from the Google Sites draft, LinkedIn, or the
-   * owner's email. Collect these before launch — see ASSETS-NEEDED.md.
-   */
+  /** The owner’s contact email was provided after the original brief. */
   contact: {
     phone: PLACEHOLDER,
     phoneHref: PLACEHOLDER,
-    email: PLACEHOLDER,
+    email: "nachiecanto@gmail.com",
     addressLine1: PLACEHOLDER,
     addressLine2: PLACEHOLDER,
     hours: PLACEHOLDER,

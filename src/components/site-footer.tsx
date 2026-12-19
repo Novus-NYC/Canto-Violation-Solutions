@@ -15,7 +15,7 @@ export function SiteFooter() {
         <div className="grid gap-14 py-16 sm:py-20 lg:grid-cols-[1.15fr_1fr_1fr] lg:gap-10">
           {/* Identity */}
           <div className="max-w-sm">
-            <div className="inline-flex bg-paper px-3 py-2">
+            <div className="inline-flex rounded-xl bg-paper px-4 py-3">
               <Logo className="w-48" />
             </div>
             <p className="mt-6 text-[0.9375rem] leading-relaxed text-dim">
@@ -71,16 +71,9 @@ export function SiteFooter() {
                 <div>
                   <dt className="text-dim">Email</dt>
                   <dd className="mt-1">
-                    {contact.email === PLACEHOLDER ? (
-                      <PlaceholderValue label="email address" />
-                    ) : (
-                      <a
-                        href={`mailto:${contact.email}`}
-                        className="text-white"
-                      >
-                        {contact.email}
-                      </a>
-                    )}
+                    <a href={`mailto:${contact.email}`} className="text-white">
+                      {contact.email}
+                    </a>
                   </dd>
                 </div>
                 <div>
@@ -144,6 +137,14 @@ export function SiteFooter() {
             services. Nothing on this site is legal advice, and no attorney–client
             relationship is created by contacting us.
           </p>
+          <a
+            href="https://novusnyc.org"
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex min-h-11 shrink-0 items-center self-start underline underline-offset-4 transition-colors hover:text-white sm:self-center"
+          >
+            Made by Novus
+          </a>
         </div>
       </Container>
     </footer>

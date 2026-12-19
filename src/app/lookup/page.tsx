@@ -13,6 +13,7 @@ export default function LookupPage() {
   return (
     <>
       <PageHero
+        photo="midtown"
         eyebrow="Public records"
         title="Find the record. Know your next step."
         lede="Use the official City tools below to locate a property record. No information is collected or stored on this site."
@@ -20,9 +21,9 @@ export default function LookupPage() {
 
       <Section tone="paper" className="py-14 sm:py-20">
         <Container size="wide">
-          <div className="max-w-3xl border-l-4 border-accent bg-mist p-6 sm:p-8">
+          <div className="grid gap-4 border-b border-rule pb-9 lg:grid-cols-[1fr_2fr] lg:items-baseline">
             <Eyebrow>Start with the address</Eyebrow>
-            <p className="mt-4 text-[1.0625rem] leading-relaxed text-body">
+            <p className="text-[1.0625rem] leading-relaxed text-body">
               If you have a violation or summons number, keep it handy. The
               City’s tools can help locate the public record; keep the notice
               with the record details for a future case review.
@@ -31,9 +32,9 @@ export default function LookupPage() {
 
           <div className="mt-10 grid gap-5 lg:grid-cols-3">
             {publicRecordTools.map((tool) => (
-              <article key={tool.title} className="document flex flex-col p-7">
+              <article key={tool.title} className="document group relative flex flex-col p-8 transition duration-300 hover:-translate-y-1 hover:border-accent focus-within:border-accent">
                 <p className="field-label text-accent">{tool.label}</p>
-                <h2 className="mt-4 text-2xl text-ink">{tool.title}</h2>
+                <h2 className="mt-6 text-3xl text-ink">{tool.title}</h2>
                 <p className="mt-4 flex-1 text-[0.9375rem] leading-relaxed text-body">
                   {tool.description}
                 </p>
@@ -43,7 +44,7 @@ export default function LookupPage() {
                   rel="noreferrer"
                   className="mt-7 inline-flex items-center gap-2 font-semibold text-ink underline decoration-accent decoration-2 underline-offset-4 hover:text-accent"
                 >
-                  Open City tool <ArrowRight />
+                  Open City tool <ArrowRight className="-rotate-45 transition-transform group-hover:translate-x-1" />
                 </a>
               </article>
             ))}

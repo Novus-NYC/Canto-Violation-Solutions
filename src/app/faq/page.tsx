@@ -44,6 +44,7 @@ export default function FaqPage() {
       <FaqJsonLd />
 
       <PageHero
+        photo="midtown"
         eyebrow="FAQ"
         title="The questions people ask in the first ten minutes."
         lede="Usually in this order, and usually before they’re ready to talk to anyone."

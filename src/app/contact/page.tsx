@@ -22,6 +22,7 @@ export default function ContactPage() {
   return (
     <>
       <PageHero
+        photo="lower-manhattan"
         eyebrow="Prepare your review"
         title="Start with the details on the notice."
         lede="Gather the property address, violation number, agency and any hearing date. Online submissions will be added once the business inbox is connected."
@@ -54,13 +55,9 @@ export default function ContactPage() {
                     <div className="border-t border-rule-soft pt-6">
                       <dt className="text-muted">Email</dt>
                       <dd className="mt-2">
-                        {contact.email === PLACEHOLDER ? (
-                          <PlaceholderValue label="email address" />
-                        ) : (
-                          <a href={`mailto:${contact.email}`} className="text-ink">
-                            {contact.email}
-                          </a>
-                        )}
+                        <a href={`mailto:${contact.email}`} className="text-ink">
+                          {contact.email}
+                        </a>
                       </dd>
                     </div>
                     <div className="border-t border-rule-soft pt-6">
@@ -82,7 +79,7 @@ export default function ContactPage() {
               </Reveal>
 
               <Reveal delay={160}>
-                <div className="bg-mist p-7">
+                <div className="rounded-2xl bg-mist p-7">
                   <Eyebrow tone="signal">If there&rsquo;s a hearing date</Eyebrow>
                   <p className="mt-5 text-[0.9375rem] leading-relaxed text-body">
                     A hearing date on your notice is the most time-sensitive
@@ -99,17 +96,17 @@ export default function ContactPage() {
                   <Eyebrow>Once review requests are live</Eyebrow>
                   <ol className="mt-6 space-y-4 border-t border-rule pt-6 text-[0.9375rem] leading-relaxed text-body">
                     <li className="flex gap-4">
-                      <span className="field-label pt-1 text-muted">01</span>
+                      <span className="field-label pt-1 text-muted">1</span>
                       <span>The record is reviewed against your notice.</span>
                     </li>
                     <li className="flex gap-4">
-                      <span className="field-label pt-1 text-muted">02</span>
+                      <span className="field-label pt-1 text-muted">2</span>
                       <span>
                         You receive a plain-English explanation and next steps.
                       </span>
                     </li>
                     <li className="flex gap-4">
-                      <span className="field-label pt-1 text-muted">03</span>
+                      <span className="field-label pt-1 text-muted">3</span>
                       <span>
                         Pricing, where needed, follows the case review.
                       </span>

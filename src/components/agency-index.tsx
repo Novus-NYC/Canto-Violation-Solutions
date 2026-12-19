@@ -46,7 +46,7 @@ function Row({ service }: { service: Service }) {
       <th scope="row" className="py-5 pr-4 text-left align-top sm:pr-6">
         <Link
           href={`/services/${service.slug}`}
-          className="font-mono text-[0.8125rem] font-medium tracking-[0.08em] text-signal"
+          className="font-mono text-[0.8125rem] font-medium tracking-[0.08em] text-accent"
         >
           {service.code}
         </Link>
@@ -54,7 +54,7 @@ function Row({ service }: { service: Service }) {
       <td className="py-5 pr-4 align-top sm:pr-6">
         <Link
           href={`/services/${service.slug}`}
-          className="text-[0.9375rem] font-semibold tracking-[-0.01em] text-ink"
+          className="font-display text-xl leading-tight text-ink"
         >
           <span className="link-underline">{service.name}</span>
         </Link>

@@ -99,12 +99,12 @@ export default async function ServicePage(props: PageProps<"/services/[slug]">) 
                   <Eyebrow>How we resolve it</Eyebrow>
                   <ol className="mt-7 grid gap-px bg-rule sm:grid-cols-2">
                     {service.whatWeDo.map((item, index) => (
-                      <li key={item} className="bg-white p-6">
+                      <li key={item} className="bg-white p-7">
                         {/* Bronze = structural emphasis. Never urgency —
                             that distinction is what keeps the two warm
                             colours from being confused with each other. */}
                         <span className="field-label text-accent">
-                          {String(index + 1).padStart(2, "0")}
+                          {index + 1}
                         </span>
                         <p className="mt-4 text-[0.9375rem] leading-relaxed text-ink-700">
                           {item}
@@ -119,7 +119,7 @@ export default async function ServicePage(props: PageProps<"/services/[slug]">) 
             {/* Aside — record card + inline CTA */}
             <aside className="lg:sticky lg:top-28 lg:self-start">
               <Reveal delay={100}>
-                <div className="document p-7">
+                <div className="document p-7 lg:sticky lg:top-28">
                   <p className="field-label text-muted">Record</p>
 
                   <dl className="mt-6 space-y-5 text-sm">
@@ -150,7 +150,7 @@ export default async function ServicePage(props: PageProps<"/services/[slug]">) 
                     </p>
                     <Link
                       href="/lookup"
-                      className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-[3px] bg-ink px-5 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-ink-700"
+                      className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-full bg-ink px-5 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-ink-700"
                     >
                       Open public record tools
                       <ArrowRight />

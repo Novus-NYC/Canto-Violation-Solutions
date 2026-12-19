@@ -15,12 +15,12 @@ export function ClosingCta({
   actionLabel?: string;
 }) {
   return (
-    <Section tone="mist" className="border-t border-rule">
+    <Section tone="mist" className="closing border-t border-rule">
       <Container size="wide">
         <Reveal>
           <div className="flex flex-col items-start justify-between gap-10 lg:flex-row lg:items-end">
             <div className="max-w-2xl">
-              <Eyebrow tone="signal">{eyebrow}</Eyebrow>
+              <Eyebrow tone="default">{eyebrow}</Eyebrow>
               <h2 className="mt-6 text-[clamp(2rem,4.6vw,3.25rem)] text-ink">
                 {title}
               </h2>
