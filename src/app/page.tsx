@@ -1,90 +1,48 @@
+import { Skyline } from "@/components/skyline";
+import { ArrowUpRight, FileSearch, Files, ListChecks } from "lucide-react";
 import Link from "next/link";
 import { AgencyIndex } from "@/components/agency-index";
-import { ArrowRight, Button, Container, Eyebrow } from "@/components/ui";
+import { ArrowRight, Container, Eyebrow } from "@/components/ui";
 import { NoticeAnatomy } from "@/components/notice-anatomy";
 import { Reveal } from "@/components/reveal";
 import { site } from "@/content/site";
 
 const quickStarts = [
-  ["01", "Find your record", "Use the official DOB public tools to locate the property record."],
-  ["02", "Read the notice", "Confirm the agency, address, violation number and any hearing date."],
-  ["03", "Plan the response", "Get a clear explanation of the correction path before work begins."],
-] as const;
+  { title: "Find your record", body: "Locate your property with official DOB tools.", href: "/lookup", icon: FileSearch },
+  { title: "Read your notice", body: "Identify the agency, violation number, address and hearing date.", href: "#notice", icon: Files },
+  { title: "Plan your response", body: "Understand the correction process before work begins.", href: "/process", icon: ListChecks },
+];
 
 export default function HomePage() {
   return (
     <>
-      <section className="relative overflow-hidden bg-ink text-paper">
-        <div
-          className="pointer-events-none absolute inset-0 opacity-50"
-          style={{
-            background:
-              "linear-gradient(135deg, transparent 0 42%, color-mix(in srgb, var(--color-accent-300) 18%, transparent) 42% 43%, transparent 43% 100%)",
-          }}
-          aria-hidden="true"
-        />
-        <Container size="wide" className="relative">
-          <div className="py-14 sm:py-20 lg:py-24">
-            <div className="max-w-4xl">
-              <p className="field-label animate-rise text-accent-300">
-                Canto Violation Solutions · New York City
-              </p>
-              <h1
-                className="animate-rise mt-5 text-[clamp(2.8rem,7vw,5.4rem)] text-paper"
-                style={{ animationDelay: "70ms" }}
-              >
-                NYC building violations.
-                <br />
-                <span className="text-dim">Clear answers. A practical path forward.</span>
-              </h1>
-              <p
-                className="animate-rise mt-7 max-w-2xl text-lg leading-relaxed text-dim sm:text-xl"
-                style={{ animationDelay: "140ms" }}
-              >
-                {site.owner} helps property owners understand notices, organize
-                the response, and move toward a clean record.
-              </p>
-              <div
-                className="animate-rise mt-9 flex flex-col gap-3 sm:flex-row"
-                style={{ animationDelay: "200ms" }}
-              >
-                <Button href="/lookup" variant="secondary">
-                  Look up a public record <ArrowRight />
-                </Button>
-                <Link
-                  href="/services"
-                  className="inline-flex items-center justify-center gap-2.5 border border-focus px-6 py-3.5 text-[0.9375rem] font-semibold text-paper transition-colors hover:border-accent-300"
-                >
-                  See services <ArrowRight />
-                </Link>
+      <Skyline />
+      <nav aria-label="Getting started" className="border-b border-rule bg-paper py-9 lg:py-12">
+        <Container size="wide" className="grid divide-y divide-rule md:grid-cols-3 md:divide-x md:divide-y-0">
+          {quickStarts.map(({title, body, href, icon: Icon}) => (
+            <Link key={href} href={href} className="group flex gap-4 py-6 first:pt-0 last:pb-0 md:flex-col md:px-6 md:py-0 md:first:pl-0 md:last:pr-0 lg:flex-row lg:px-9">
+              <span className="grid size-13 shrink-0 place-items-center rounded-full bg-[#e3eadf] transition-colors group-hover:bg-ink group-hover:text-paper">
+                <Icon size={25} strokeWidth={1.5} />
+              </span>
+              <div className="flex-1">
+                <div className="flex items-center justify-between gap-2">
+                  <h2 className="text-2xl xl:text-[1.65rem]">{title}</h2>
+                  <ArrowUpRight size={19} className="shrink-0 transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" />
+                </div>
+                <p className="mt-2 text-[15px] leading-relaxed text-muted">{body}</p>
               </div>
-            </div>
-          </div>
+            </Link>
+          ))}
         </Container>
-      </section>
-
-      <section className="border-b border-rule bg-white py-10 sm:py-14">
-        <Container size="wide">
-          <div className="grid gap-px border border-rule bg-rule md:grid-cols-3">
-            {quickStarts.map(([number, title, body]) => (
-              <div key={number} className="bg-white p-6 sm:p-7">
-                <p className="field-label text-accent">{number}</p>
-                <h2 className="mt-3 text-xl text-ink">{title}</h2>
-                <p className="mt-3 text-[0.9375rem] leading-relaxed text-body">{body}</p>
-              </div>
-            ))}
-          </div>
-        </Container>
-      </section>
-
-      <section className="bg-mist py-16 sm:py-20">
+      </nav>
+      <section id="notice" className="bg-mist py-16 sm:py-24">
         <Container size="wide">
           <Reveal>
             <div className="grid gap-8 border-b border-rule pb-8 lg:grid-cols-[1fr_25rem] lg:items-end">
               <div>
-                <Eyebrow>Know what you are looking at</Eyebrow>
+                <Eyebrow>Notice guide</Eyebrow>
                 <h2 className="mt-4 text-[clamp(2rem,4.8vw,3.3rem)] text-ink">
-                  The four details that matter first.
+                  How to read your notice
                 </h2>
               </div>
               <p className="text-[0.9375rem] leading-relaxed text-body">
@@ -106,7 +64,7 @@ export default function HomePage() {
               <div>
                 <Eyebrow>Services</Eyebrow>
                 <h2 className="mt-4 text-[clamp(2rem,4.8vw,3.3rem)] text-ink">
-                  Find the name on your notice.
+                  Find your agency or violation.
                 </h2>
               </div>
               <Link href="/services" className="font-semibold text-accent underline underline-offset-4">
