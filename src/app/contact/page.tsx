@@ -22,6 +22,7 @@ export default function ContactPage() {
   return (
     <>
       <PageHero
+        photo="lower-manhattan"
         eyebrow="Prepare your review"
         title="Start with the details on the notice."
         lede="Gather the property address, violation number, agency and any hearing date. Online submissions will be added once the business inbox is connected."
@@ -82,7 +83,7 @@ export default function ContactPage() {
               </Reveal>
 
               <Reveal delay={160}>
-                <div className="bg-mist p-7">
+                <div className="rounded-2xl bg-mist p-7">
                   <Eyebrow tone="signal">If there&rsquo;s a hearing date</Eyebrow>
                   <p className="mt-5 text-[0.9375rem] leading-relaxed text-body">
                     A hearing date on your notice is the most time-sensitive

@@ -327,3 +327,21 @@ main section.bg-paper, .closing {
   .skyline .city-view { object-position: 35% center; }
   .hero-title { font-size: 10.6vw; }
 }
+
+.interior { background-color: #102f22; }
+.interior > img {
+  z-index: -3;
+  left: auto !important;
+  width: 60% !important;
+  filter: saturate(.6);
+}
+.interior::before {
+  background: linear-gradient(90deg, #102f22 40%, rgba(16,47,34,.85) 55%, rgba(16,47,34,.18) 88%);
+}
+.timeline > li + li { border-top: 1px solid var(--color-rule); }
+.timeline > li:first-child article { padding-top: 0; }
+.timeline > li:last-child article { padding-bottom: 0; }
+@media (max-width: 1023px) {
+  .interior > img { width: 100% !important; }
+  .interior::before { background: linear-gradient(90deg, #092819ed, #092819ad); }
+}
