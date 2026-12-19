@@ -25,15 +25,6 @@ export default function ServicesPage() {
         title="Start with the name on your notice."
         lede="Every NYC agency runs its own process, its own paperwork and its own clock. Find the one that issued yours and you’ll know what you’re dealing with."
       />
-      <Container size="wide">
-        <nav aria-label="Jump to topic" className="flex flex-wrap gap-3 border-b border-rule py-7">
-          {categories.map(({ id, label }) => (
-            <a key={id} href={`#${id}`} className="rounded-full border border-rule px-4 py-3 text-sm transition-colors hover:bg-ink hover:text-paper">
-              {label} ↓
-            </a>
-          ))}
-        </nav>
-      </Container>
 
       {categories.map((category) => {
         const items = servicesByCategory(category.id);
@@ -42,7 +33,6 @@ export default function ServicesPage() {
         return (
           <Section
             key={category.id}
-            id={category.id}
             tone="paper"
             className="border-b border-rule py-16 sm:py-20"
           >

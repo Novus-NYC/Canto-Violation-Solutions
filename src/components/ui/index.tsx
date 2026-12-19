@@ -237,7 +237,7 @@ export function PlaceholderValue({ label }: { label: string }) {
       data-placeholder={label}
       title={`Awaiting ${label} from the owner — see ASSETS-NEEDED.md`}
     >
-      Currently unavailable
+      PLACEHOLDER
     </span>
   );
 }

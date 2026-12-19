@@ -164,7 +164,6 @@ export function NoticeAnatomy() {
             <li key={a.id}>
               <button
                 type="button"
-                onClick={() => setActive(a.field)}
                 onMouseEnter={() => setActive(a.field)}
                 onMouseLeave={() => setActive(null)}
                 onFocus={() => setActive(a.field)}

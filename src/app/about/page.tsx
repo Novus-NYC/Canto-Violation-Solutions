@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Image from "next/image";
+import { AssetImage } from "@/components/asset-image";
 import { ClosingCta } from "@/components/closing-cta";
 import { PageHero } from "@/components/page-hero";
 import { Reveal } from "@/components/reveal";
@@ -31,13 +31,11 @@ export default function AboutPage() {
         <Container size="wide">
           <div className="grid gap-12 lg:grid-cols-[0.75fr_1.25fr] lg:gap-20">
             <Reveal>
-              <Image
-                src="/media/avenue.webp"
-                alt="Tree-lined New York avenue between high-rise buildings"
-                className="aspect-4/5 w-full rounded-3xl object-cover"
-                width={980}
-                height={1473}
+              <AssetImage
+                id="owner-portrait"
+                className="aspect-4/5 w-full rounded-3xl"
                 sizes="(max-width: 1024px) 100vw, 35vw"
+                priority
               />
             </Reveal>
             <Reveal delay={80}>
@@ -95,7 +93,7 @@ export default function AboutPage() {
               </p>
             </Reveal>
             <Reveal delay={100}>
-              <Image src="/media/brooklyn-bridge.webp" width={1920} height={1118} alt="The Manhattan skyline through Brooklyn Bridge cables" className="aspect-16/10 w-full rounded-3xl object-cover" sizes="(max-width: 1024px) 100vw, 50vw" />
+              <AssetImage id="brooklyn-rowhouses" className="aspect-16/10 w-full rounded-3xl" sizes="(max-width: 1024px) 100vw, 50vw" />
             </Reveal>
           </div>
         </Container>

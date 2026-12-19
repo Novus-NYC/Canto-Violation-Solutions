@@ -1,5 +1,4 @@
 import { Skyline } from "@/components/skyline";
-import { ArrowUpRight, FileSearch, Files, ListChecks } from "lucide-react";
 import Link from "next/link";
 import { AgencyIndex } from "@/components/agency-index";
 import { ArrowRight, Container, Eyebrow } from "@/components/ui";
@@ -8,41 +7,38 @@ import { Reveal } from "@/components/reveal";
 import { site } from "@/content/site";
 
 const quickStarts = [
-  { title: "Find your record", body: "Locate your property with official DOB tools.", href: "/lookup", icon: FileSearch },
-  { title: "Read your notice", body: "Identify the agency, violation number, address and hearing date.", href: "#notice", icon: Files },
-  { title: "Plan your response", body: "Understand the correction process before work begins.", href: "/process", icon: ListChecks },
-];
+  ["1", "Find your record", "Use the official DOB public tools to locate the property record."],
+  ["2", "Read the notice", "Confirm the agency, address, violation number and any hearing date."],
+  ["3", "Plan the response", "Get a clear explanation of the correction path before work begins."],
+] as const;
 
 export default function HomePage() {
   return (
     <>
       <Skyline />
-      <nav aria-label="Getting started" className="border-b border-rule bg-paper py-9 lg:py-12">
+      <section className="border-b border-rule bg-paper py-9 lg:py-12">
         <Container size="wide" className="grid divide-y divide-rule md:grid-cols-3 md:divide-x md:divide-y-0">
-          {quickStarts.map(({title, body, href, icon: Icon}) => (
-            <Link key={href} href={href} className="group flex gap-4 py-6 first:pt-0 last:pb-0 md:flex-col md:px-6 md:py-0 md:first:pl-0 md:last:pr-0 lg:flex-row lg:px-9">
-              <span className="grid size-13 shrink-0 place-items-center rounded-full bg-[#e3eadf] transition-colors group-hover:bg-ink group-hover:text-paper">
-                <Icon size={25} strokeWidth={1.5} />
+          {quickStarts.map(([number, title, body]) => (
+            <div key={number} className="flex gap-4 py-6 first:pt-0 last:pb-0 md:flex-col md:px-6 md:py-0 md:first:pl-0 md:last:pr-0 lg:flex-row lg:px-9">
+              <span className="grid size-13 shrink-0 place-items-center rounded-full bg-[#e3eadf] font-display text-2xl">
+                {number}
               </span>
-              <div className="flex-1">
-                <div className="flex items-center justify-between gap-2">
-                  <h2 className="text-2xl xl:text-[1.65rem]">{title}</h2>
-                  <ArrowUpRight size={19} className="shrink-0 transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" />
-                </div>
+              <div>
+                <h2 className="text-2xl xl:text-[1.65rem]">{title}</h2>
                 <p className="mt-2 text-[15px] leading-relaxed text-muted">{body}</p>
               </div>
-            </Link>
+            </div>
           ))}
         </Container>
-      </nav>
+      </section>
       <section id="notice" className="bg-mist py-16 sm:py-24">
         <Container size="wide">
           <Reveal>
             <div className="grid gap-8 border-b border-rule pb-8 lg:grid-cols-[1fr_25rem] lg:items-end">
               <div>
-                <Eyebrow>Notice guide</Eyebrow>
+                <Eyebrow>Know what you are looking at</Eyebrow>
                 <h2 className="mt-4 text-[clamp(2rem,4.8vw,3.3rem)] text-ink">
-                  How to read your notice
+                  The four details that matter first.
                 </h2>
               </div>
               <p className="text-[0.9375rem] leading-relaxed text-body">
@@ -64,7 +60,7 @@ export default function HomePage() {
               <div>
                 <Eyebrow>Services</Eyebrow>
                 <h2 className="mt-4 text-[clamp(2rem,4.8vw,3.3rem)] text-ink">
-                  Find your agency or violation.
+                  Find the name on your notice.
                 </h2>
               </div>
               <Link href="/services" className="font-semibold text-accent underline underline-offset-4">

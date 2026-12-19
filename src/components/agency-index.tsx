@@ -61,14 +61,6 @@ function Row({ service }: { service: Service }) {
         <p className="mt-1.5 max-w-sm text-[0.8125rem] leading-relaxed text-body">
           {service.summary}
         </p>
-        <details className="mt-3 text-sm text-muted lg:hidden">
-          <summary>Case details</summary>
-          <dl className="mt-2 space-y-2">
-            <div><dt className="font-semibold">Issued by</dt><dd>{service.agency}</dd></div>
-            <div><dt className="font-semibold">Hearing</dt><dd>{hearingLabel[service.slug]}</dd></div>
-            <div><dt className="font-semibold">Closes with</dt><dd>{closesWith[service.slug]}</dd></div>
-          </dl>
-        </details>
       </td>
       <td className="hidden py-5 pr-4 align-top text-[0.8125rem] text-body sm:pr-6 md:table-cell">
         {service.agency}

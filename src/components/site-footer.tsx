@@ -98,8 +98,6 @@ export function SiteFooter() {
 
             <Field label="More" tone="dark" className="mt-10">
               <ul className="space-y-2.5 text-sm">
-                <li><Link href="/contact" className="text-dim hover:text-white">Prepare a review</Link></li>
-                <li><a href="https://a810-dobnow.nyc.gov/publish/Index.html#!/" target="_blank" rel="noreferrer" className="text-dim hover:text-white">NYC DOB NOW ↗</a></li>
                 <li>
                   <Link
                     href="/process"

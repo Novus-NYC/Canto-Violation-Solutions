@@ -42,7 +42,7 @@ export default function LookupPage() {
                   href={tool.href}
                   target="_blank"
                   rel="noreferrer"
-                  className="after:absolute after:inset-0 mt-7 inline-flex items-center gap-2 font-semibold text-ink underline decoration-accent decoration-2 underline-offset-4 hover:text-accent"
+                  className="mt-7 inline-flex items-center gap-2 font-semibold text-ink underline decoration-accent decoration-2 underline-offset-4 hover:text-accent"
                 >
                   Open City tool <ArrowRight className="-rotate-45 transition-transform group-hover:translate-x-1" />
                 </a>

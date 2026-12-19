@@ -23,9 +23,9 @@ export function IntakeForm() {
       </p>
 
       <ol className="mt-8 divide-y divide-rule border-y border-rule">
-        {items.map(([title, body]) => (
+        {items.map(([title, body], index) => (
           <li key={title} className="grid grid-cols-[2rem_1fr] gap-4 py-5">
-            <input type="checkbox" aria-label={title} className="mt-1 size-5 cursor-pointer accent-ink" />
+            <span className="field-label pt-1 text-accent">{index + 1}</span>
             <div>
               <h3 className="text-[1.0625rem] font-semibold text-ink">{title}</h3>
               <p className="mt-1 text-sm leading-relaxed text-body">{body}</p>
